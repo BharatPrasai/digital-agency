@@ -7,6 +7,13 @@ document.addEventListener("DOMContentLoaded", () => {
     navToggle.addEventListener("click", () => {
       navLinks.classList.toggle("active");
     });
+
+    // Close menu when clicking any link inside the navigation drawer
+    navLinks.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", () => {
+        navLinks.classList.remove("active");
+      });
+    });
   }
 
   // Form Submission Logic
