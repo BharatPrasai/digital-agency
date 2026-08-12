@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Services & Pricing Estimator | Apex Digital</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <header>
+    <nav class="navbar">
+      <a href="index.html" class="logo">Apex<span>Digital</span></a>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="services.html" class="active">Services</a></li>
+        <li><a href="blog.html">Insights</a></li>
+        <li><a href="contact.html" class="btn-primary">Get Started</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Core Services Grid -->
+    <section class="section">
+      <div class="section-title">
+        <h2>Growth Capabilities</h2>
+        <p>Specialized digital solutions engineered for conversion and brand authority.</p>
+      </div>
+
+      <div class="grid-3">
+        <div class="card">
+          <h3>Custom Web Design & Build</h3>
+          <p>Custom UI/UX design, modern frontend code architecture, speed optimization, and mobile-first responsive builds.</p>
+        </div>
+        <div class="card">
+          <h3>Search Engine Marketing (SEO)</h3>
+          <p>On-page technical audits, keyword mapping, schema markup implementation, and authority link building.</p>
+        </div>
+        <div class="card">
+          <h3>Paid Performance Media</h3>
+          <p>Targeted Google Search, Display, and Meta Ads management focused on reducing customer acquisition costs.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Scope & Investment Estimator -->
+    <section class="section" style="background-color: var(--bg-light); border-top: 1px solid var(--border-color); border-bottom: 1px solid var(--border-color);">
+      <div class="section-title">
+        <h2>Instant Scope & Investment Estimator</h2>
+        <p>Select your required capabilities to calculate an estimated project scope.</p>
+      </div>
+
+      <div class="card" style="max-width: 600px; margin: 0 auto; text-align: left; padding: 2.5rem;">
+        <div class="form-group">
+          <label for="scopeType">Project Primary Scope</label>
+          <select id="scopeType" onchange="calculateEstimate()">
+            <option value="3500">Custom Web Design & Build ($3,500 base)</option>
+            <option value="2000">Full SEO Campaign ($2,000/mo base)</option>
+            <option value="2500">Paid Media Management ($2,500/mo base)</option>
+            <option value="6000">Full Scale Growth Package ($6,000 base)</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="speedTier">Timeline / Urgency</label>
+          <select id="speedTier" onchange="calculateEstimate()">
+            <option value="1">Standard Delivery (4-6 Weeks)</option>
+            <option value="1.25">Accelerated Sprint (2-3 Weeks +25%)</option>
+          </select>
+        </div>
+
+        <div style="border-top: 1px solid var(--border-color); padding-top: 1.5rem; margin-top: 1.5rem; text-align: center;">
+          <p style="color: var(--text-muted); font-size: 0.95rem;">Estimated Investment:</p>
+          <h3 id="estimatedTotal" style="font-size: 2.25rem; color: var(--accent-color);">$3,500</h3>
+          <a href="contact.html" class="btn-primary" style="display: inline-block; margin-top: 1rem;">Book Strategy Call for Official Quote</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-content">
+      <div>
+        <div class="logo" style="color: #fff;">Apex<span>Digital</span></div>
+        <p style="margin-top: 1rem; color: #94a3b8;">Transforming digital presence into measurable pipeline revenue.</p>
+      </div>
+      <div>
+        <h4>Quick Links</h4>
+        <p style="margin-top: 0.5rem;"><a href="services.html" style="color: #94a3b8;">Services</a></p>
+        <p><a href="about.html" style="color: #94a3b8;">About Us</a></p>
+        <p><a href="blog.html" style="color: #94a3b8;">Blog</a></p>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <p style="margin-top: 0.5rem; color: #94a3b8;">hello@apexdigital.com</p>
+        <p style="color: #94a3b8;">+1 (555) 019-2834</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      &copy; 2026 Apex Digital Agency. All rights reserved.
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script>
+    function calculateEstimate() {
+      const base = parseFloat(document.getElementById('scopeType').value) || 0;
+      const speed = parseFloat(document.getElementById('speedTier').value) || 1;
+      const total = base * speed;
+      document.getElementById('estimatedTotal').textContent = '$' + total.toLocaleString();
+    }
+  </script>
+</body>
+</html>
